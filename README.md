@@ -11,7 +11,12 @@ Rien d’autre à installer (pas de pilote, pas de Node, pas de ligne de command
 
 ## 1. Manuel d’utilisation
 
-**[Télécharger le PDF](./NOMALAKON-Manuel-utilisateur.pdf)**
+Édition de décembre 2026, 24 chapitres :
+
+- **[Manuel en français](https://benwadub.github.io/nomalakon-manual/manuel/NOMALAKON_User_Manual.html)**
+- **[User manual in English](https://benwadub.github.io/nomalakon-manual/manuel/NOMALAKON_User_Manual_EN.html)**
+
+Le [PDF](./NOMALAKON-Manuel-utilisateur.pdf) est l’édition précédente.
 
 ---
 

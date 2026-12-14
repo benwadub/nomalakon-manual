@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOMALAKON — User Manual</title>
+<meta name="claude:search" content="English user manual for a sixteen-track groovebox. It covers the front panel, every illustrated touchscreen, every sound engine, audio routing, the mixer, effects, MIDI, and controlling Ableton Live. Cream paper layout with dark screen drawings and diagrams.">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f4ece0;
+    --cream: #fbf6ee;
+    --rule: #c9b8a0;
+    --muted: #6b5c4c;
+    --orange: #e07a1a;
+    --orange-dk: #b85c0c;
+    --key: #2a221c;
+    --key-fg: #f7efe4;
+    --ok: #2f6b3a;
+    --warn: #8a4b12;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 15.5px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .page { max-width: 980px; margin: 0 auto; padding: 28px 28px 80px; }
+  header.cover {
+    background: #1b1713;
+    border: 1px solid var(--rule);
+    padding: 0;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  header.cover img { width: 100%; display: block; }
+  header.cover .meta {
+    padding: 18px 28px 22px;
+    background: #1b1713;
+    color: #f4ece0;
+  }
+  header.cover .meta .sub { color: #c9b8a0; }
+  header.cover h1 { font-size: 42px; letter-spacing: .08em; margin: 0 0 6px; }
+  header.cover .sub { color: var(--muted); font-style: italic; }
+  nav.toc {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 18px 24px 22px;
+    margin: 0 0 36px;
+    columns: 2;
+    column-gap: 32px;
+  }
+  nav.toc h2 { column-span: all; margin: 0 0 10px; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; }
+  nav.toc a { color: var(--ink); text-decoration: none; display: block; padding: 2px 0; }
+  nav.toc a:hover { color: var(--orange-dk); }
+  h1.ch {
+    font-size: 28px;
+    letter-spacing: .04em;
+    border-bottom: 3px solid var(--orange);
+    padding-bottom: 8px;
+    margin: 48px 0 16px;
+    page-break-before: always;
+  }
+  h2 { font-size: 20px; margin: 28px 0 10px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; letter-spacing: .03em; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 17px; color: var(--muted); }
+  figure { margin: 18px 0 22px; }
+  figure img { width: 100%; display: block; border: 1px solid var(--rule); background: #111; border-radius: 4px; }
+  figure.facade img { background: #2a241c; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 13.5px; background: var(--cream); }
+  th, td { border: 1px solid var(--rule); padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: #eadcc8; letter-spacing: .04em; font-size: 12px; text-transform: uppercase; }
+  kbd, .k {
+    display: inline-block;
+    font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+    font-size: 11.5px;
+    letter-spacing: .04em;
+    background: var(--key);
+    color: var(--key-fg);
+    padding: 1px 7px 2px;
+    border-radius: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .plus { color: var(--muted); margin: 0 2px; font-weight: 700; }
+  .note, .tip, .warn {
+    border-left: 4px solid var(--orange);
+    background: #f8e8d2;
+    padding: 10px 14px;
+    margin: 14px 0 18px;
+  }
+  .tip { border-color: var(--ok); background: #e7f0e4; }
+  .warn { border-color: #b33; background: #f6e4e0; }
+  .note strong, .tip strong, .warn strong { display: block; margin-bottom: 4px; letter-spacing: .06em; font-size: 12px; text-transform: uppercase; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 0 0 4px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--cream); border: 1px solid var(--rule); padding: 12px 14px; }
+  .card h3 { margin-top: 0; }
+  svg.panel { width: 100%; height: auto; background: #1b1713; border: 1px solid var(--rule); }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    nav.toc { columns: 2; }
+    a { color: inherit; text-decoration: none; }
+    header.cover { border: none; }
+  }
+  @media (max-width: 720px) {
+    nav.toc, .two { columns: 1; grid-template-columns: 1fr; }
+    .page { padding: 16px 14px 48px; }
+  }
+  /* Recreations fideles de l'ecran 800x480 */
+  .lcd {
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 800 / 480;
+    background: #0a0a12;
+    color: #e6e6eb;
+    font-family: "Menlo", "Consolas", "Courier New", monospace;
+    font-size: clamp(8px, 1.35vw, 12px);
+    letter-spacing: .04em;
+    border: 8px solid #111;
+    border-radius: 6px;
+    padding: 10px 12px 8px;
+    margin: 8px auto 6px;
+    box-shadow: inset 0 0 0 1px #28283c;
+    position: relative;
+    overflow: hidden;
+  }
+  .lcd .ttl { color: #ff8c00; font-size: 1.45em; font-weight: 700; margin: 0 0 2px; }
+  .lcd .sub { color: #9a9aaa; font-size: .95em; margin-bottom: 6px; }
+  .lcd .hr { height: 1px; background: #28283c; margin: 4px 0 8px; }
+  .lcd .row { display: flex; align-items: center; min-height: 1.55em; gap: 8px; }
+  .lcd .row.sel .lab { color: #ff8c00; }
+  .lcd .row.sel .val { color: #fff; }
+  .lcd .tri { color: #ff8c00; width: 0.9em; }
+  .lcd .lab { color: #9a9aaa; min-width: 28%; }
+  .lcd .val { color: #c8c8d0; }
+  .lcd .foot { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .lcd .btn {
+    display: inline-block; background: #28283c; color: #e6e6eb;
+    padding: 3px 10px; border-radius: 5px; font-size: .9em;
+  }
+  .lcd .btn.acc { background: #ff8c00; color: #111; }
+  .lcd .btn.rec { background: #4a1520; color: #ff6b6b; }
+  .lcd.mixer { background: #0d0c0a; }
+  .lcd .strips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; height: calc(100% - 18px); }
+  .lcd .strip { display: flex; flex-direction: column; align-items: center; background: #1a1815; border-radius: 3px; padding: 3px 2px; }
+  .lcd .strip .tn { color: #c8bfb0; font-size: .75em; }
+  .lcd .kn { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #888; margin: 3px 0; }
+  .lcd .fad { flex: 1; width: 8px; background: #2a2218; border-radius: 2px; position: relative; min-height: 40px; }
+  .lcd .fad i { position: absolute; left: -3px; right: -3px; height: 7px; background: #ff7800; border-radius: 1px; }
+  .lcd .on { margin-top: 3px; font-size: .7em; color: #6a6358; border: 1px solid #444; padding: 1px 4px; border-radius: 2px; }
+  .lcd .grid16 { display: grid; grid-template-columns: 36px repeat(16, 1fr) 44px; grid-template-rows: repeat(16, 1fr); gap: 1px; height: calc(100% - 8px); }
+  .lcd .g-lab { color: #8a8a9a; font-size: .65em; display: flex; align-items: center; }
+  .lcd .cell { background: #14141e; }
+  .lcd .cell.on { background: #ff8c00; }
+  .lcd .side { color: #ff8c00; font-size: .65em; }
+  .lcd .knobs { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 6px 4px; }
+  .lcd .kcell { width: 22%; text-align: center; }
+  .lcd .dial {
+    width: 36px; height: 36px; margin: 2px auto; border-radius: 50%;
+    border: 2px solid #3a3a50; background: #14141e; position: relative;
+  }
+  .lcd .dial::after {
+    content: ""; position: absolute; left: 50%; top: 4px; width: 2px; height: 12px;
+    background: #e6e6eb; transform-origin: bottom center;
+  }
+  .lcd .kcell.sel .dial { border-color: #ff8c00; }
+  .lcd .kcell .el { color: #ff8c00; font-size: .75em; }
+  .lcd .slots { display: flex; flex-direction: column; gap: 3px; max-width: 55%; }
+  .lcd .slot { background: #1a1a28; padding: 4px 8px; color: #c8c8d0; }
+  .lcd .slot.hi { background: #c8b84a; color: #111; }
+  .lcd .vu { height: 10px; background: linear-gradient(90deg, #3a3, #cc3, #c33); border-radius: 2px; margin: 8px 0; position: relative; }
+  .lcd .vu i { position: absolute; top: -4px; width: 2px; height: 18px; background: #fff; }
+  .lcd.fxmgr { background: #121412; color: #f2eee0; }
+  .lcd.fxmgr .ttl { color: #1a1a1a; background: #e8e4d2; padding: 4px 8px; }
+  .lcd.fxmgr .ttl span { color: #222; font-size: .7em; float: right; }
+  .screens { display: grid; grid-template-columns: 1fr; gap: 18px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <img src="img/cover.png" alt="NOMALAKON — front panel">
+  <div class="meta">
+    <h1>NOMALAKON</h1>
+    <p class="sub">16-track groovebox · Midiben</p>
+    <p>User manual · <a href="NOMALAKON_User_Manual.html">Français</a></p>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <a href="#ch1">1. Welcome</a>
+  <a href="#ch2">2. The front panel</a>
+  <a href="#ch3">3. The touchscreen: shared rules</a>
+  <a href="#ch4">4. A first sound</a>
+  <a href="#ch5">5. The SEQ screen</a>
+  <a href="#ch6">6. Writing a rhythm</a>
+  <a href="#ch7">7. The grid (GRID)</a>
+  <a href="#ch8">8. Patterns and song</a>
+  <a href="#ch9">9. Track settings (TRACK)</a>
+  <a href="#ch10">10. Synth pages: OSC, ENV, FILT, LFO</a>
+  <a href="#ch11">11. The engines, one by one</a>
+  <a href="#ch12">12. Audio routing</a>
+  <a href="#ch13">13. The mixer and FX returns</a>
+  <a href="#ch14">14. Effects</a>
+  <a href="#ch15">15. Sampler and samples</a>
+  <a href="#ch16">16. Playing: arp, keyboard, kit, note repeat</a>
+  <a href="#ch17">17. MIDI</a>
+  <a href="#ch18">18. Metronome</a>
+  <a href="#ch19">19. Global settings (GLOBAL)</a>
+  <a href="#ch20">20. Saving and loading</a>
+  <a href="#ch21">21. Controlling Ableton Live</a>
+  <a href="#ch22">22. USB keyboard</a>
+  <a href="#ch23">23. Shortcuts</a>
+  <a href="#ch24">24. Connections</a>
+</nav>
+
+<h1 class="ch" id="ch1">1. Welcome</h1>
+<p class="lead">NOMALAKON is a standalone sixteen-track groovebox. Each track has its own sound: a drum, a synth, a sample, the line input, or a MIDI output. You write with the pads, shape the sound with the sixteen knobs, mix, add effects, and send the result to speakers, a mixing desk, or a computer.</p>
+<div class="two">
+  <div class="card">
+    <h3>What the machine can do</h3>
+    <ul>
+      <li>16 tracks, patterns up to 64 steps, 8 banks of 8 patterns, song mode, and a Euclidean sequencer on every track.</li>
+      <li>About twenty sound engines: analog and FM drums, SID, plucked string, wavetable, dual oscillator, TB-303, FM, organ, bass, multisample player, 8-bit chip, sampler…</li>
+      <li>On every track: filter, envelope, two LFOs, insert effects.</li>
+      <li>Two effect returns (delay, tape, reverb, spring), a master with a compressor, and a dub console.</li>
+      <li>8 audio outputs, USB audio, USB and DIN MIDI, and control of Ableton Live.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Three gestures to remember</h3>
+    <p><kbd>SHIFT</kbd> + a pad 1 to 16 opens the menu printed <em>under</em> that pad.</p>
+    <p>Turning a knob changes what the screen shows. <strong>Pressing</strong> a knob selects the track of the same number.</p>
+    <p>A pad turns the hit on that step on or off.</p>
+  </div>
+</div>
+<p>Names in <kbd>black</kbd> are printed on the panel. Names in <strong>CAPITALS</strong> are the ones on the screen.</p>
+<div class="note">
+  <strong>The screen pictures</strong>
+  The screens in this manual are redrawn from the machine’s interface. The values shown are examples. If a word on the screen differs from the manual, the screen is right.
+</div>
+
+<h1 class="ch" id="ch2">2. The front panel</h1>
+<p>Read the machine in landscape: pads along the bottom, knobs just above them, the screen in the centre, transport on the right, edit buttons on the left.</p>
+
+<figure class="facade">
+  <img src="img/facade.png" alt="NOMALAKON front panel, pads along the bottom">
+  <figcaption>Fig. 1 — The real front panel. Compare it with the numbered plan below.</figcaption>
+</figure>
+
+<svg class="panel" viewBox="0 0 1000 430" role="img" aria-label="Numbered front-panel plan">
+  <rect width="1000" height="430" fill="#f4ece0"/>
+  <text x="20" y="22" fill="#b85c0c" font-family="Helvetica" font-size="12">FRONT PANEL — every button and every knob is numbered</text>
+  <text x="20" y="48" fill="#6b5c4c" font-size="9" font-family="Helvetica">VEL · PROB · GATE · MICRO · RPT · ARP</text>
+  <g fill="#2a221c">
+    <circle cx="40" cy="62" r="6"/><circle cx="70" cy="62" r="6"/><circle cx="100" cy="62" r="6"/><circle cx="130" cy="62" r="6"/><circle cx="160" cy="62" r="6"/><circle cx="190" cy="62" r="6"/>
+  </g>
+  <text x="20" y="88" fill="#6b5c4c" font-size="9" font-family="Helvetica">PATTERN · SONG · PLOCK · METRO</text>
+  <g fill="#2a221c"><circle cx="40" cy="102" r="6"/><circle cx="70" cy="102" r="6"/><circle cx="100" cy="102" r="6"/><circle cx="130" cy="102" r="6"/></g>
+  <text x="20" y="128" fill="#6b5c4c" font-size="9" font-family="Helvetica">COPY · PASTE · CLEAR · MUTE · CHORD</text>
+  <g fill="#2a221c"><circle cx="40" cy="142" r="6"/><circle cx="70" cy="142" r="6"/><circle cx="100" cy="142" r="6"/><circle cx="130" cy="142" r="6"/><circle cx="160" cy="142" r="6"/></g>
+  <text x="200" y="142" fill="#6b5c4c" font-size="9" font-family="Helvetica">VOLUME</text>
+  <rect x="380" y="40" width="200" height="120" fill="#0a0a12" stroke="#333"/>
+  <text x="430" y="105" fill="#ff8c00" font-size="12" font-family="Helvetica">SCREEN</text>
+  <text x="620" y="48" fill="#6b5c4c" font-size="9" font-family="Helvetica">SET · BACK · PLAY · STOP · REC</text>
+  <g fill="#2a221c"><circle cx="640" cy="62" r="6"/><circle cx="670" cy="62" r="6"/><circle cx="700" cy="62" r="6"/><circle cx="730" cy="62" r="6"/><circle cx="760" cy="62" r="6"/></g>
+  <text x="620" y="88" fill="#6b5c4c" font-size="9" font-family="Helvetica">PANIC · UNDO · REDO · KBD · SHIFT</text>
+  <g fill="#2a221c"><circle cx="640" cy="102" r="6"/><circle cx="670" cy="102" r="6"/><circle cx="700" cy="102" r="6"/><circle cx="730" cy="102" r="6"/><circle cx="760" cy="102" r="6"/></g>
+  <text x="620" y="128" fill="#6b5c4c" font-size="9" font-family="Helvetica">SAVE · LOAD · TEMPO</text>
+  <g fill="#2a221c"><circle cx="640" cy="142" r="6"/><circle cx="670" cy="142" r="6"/><circle cx="700" cy="142" r="6"/></g>
+  <text x="80" y="188" fill="#e07a1a" font-size="20" font-family="Helvetica" letter-spacing="4">NOMALAKON</text>
+  <text x="720" y="188" fill="#e07a1a" font-size="20" font-family="Helvetica">MidiBen</text>
+  <text x="20" y="208" fill="#6b5c4c" font-size="10" font-family="Helvetica">Knobs 1 to 16 — turn = adjust · press = select the track of the same number</text>
+  <g fill="#2a221c"><circle cx="50" cy="228" r="10"/><circle cx="110" cy="228" r="10"/><circle cx="170" cy="228" r="10"/><circle cx="230" cy="228" r="10"/><circle cx="290" cy="228" r="10"/><circle cx="350" cy="228" r="10"/><circle cx="410" cy="228" r="10"/><circle cx="470" cy="228" r="10"/><circle cx="530" cy="228" r="10"/><circle cx="590" cy="228" r="10"/><circle cx="650" cy="228" r="10"/><circle cx="710" cy="228" r="10"/><circle cx="770" cy="228" r="10"/><circle cx="830" cy="228" r="10"/><circle cx="890" cy="228" r="10"/><circle cx="950" cy="228" r="10"/></g>
+  <text x="50" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">1</text><text x="110" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">2</text><text x="170" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">3</text><text x="230" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">4</text><text x="290" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">5</text><text x="350" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">6</text><text x="410" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">7</text><text x="470" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">8</text><text x="530" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">9</text><text x="590" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">10</text><text x="650" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">11</text><text x="710" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">12</text><text x="770" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">13</text><text x="830" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">14</text><text x="890" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">15</text><text x="950" y="232" text-anchor="middle" fill="#f7efe4" font-size="9" font-family="Helvetica">16</text>
+  <rect x="30" y="262" width="48" height="30" fill="#e07a1a"/><text x="54" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">1</text><text x="54" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">MIXER</text><rect x="90" y="262" width="48" height="30" fill="#e07a1a"/><text x="114" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">2</text><text x="114" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">ENGINE</text><rect x="150" y="262" width="48" height="30" fill="#e07a1a"/><text x="174" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">3</text><text x="174" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">GLOBAL</text><rect x="210" y="262" width="48" height="30" fill="#e07a1a"/><text x="234" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">4</text><text x="234" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">FX</text><rect x="270" y="262" width="48" height="30" fill="#f4ece0" stroke="#e07a1a"/><text x="294" y="282" text-anchor="middle" fill="#1a1410" font-size="12" font-family="Helvetica" font-weight="700">5</text><text x="294" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">MASTER FX</text><rect x="330" y="262" width="48" height="30" fill="#e07a1a"/><text x="354" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">6</text><text x="354" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">ARP</text><rect x="390" y="262" width="48" height="30" fill="#e07a1a"/><text x="414" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">7</text><text x="414" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">MIDI CFG</text><rect x="450" y="262" width="48" height="30" fill="#e07a1a"/><text x="474" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">8</text><text x="474" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">BROWSER</text><rect x="510" y="262" width="48" height="30" fill="#e07a1a"/><text x="534" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">9</text><text x="534" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">SET TRACK</text><rect x="570" y="262" width="48" height="30" fill="#e07a1a"/><text x="594" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">10</text><text x="594" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">QUANTIZE</text><rect x="630" y="262" width="48" height="30" fill="#e07a1a"/><text x="654" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">11</text><text x="654" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">TRACK FX</text><rect x="690" y="262" width="48" height="30" fill="#e07a1a"/><text x="714" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">12</text><text x="714" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">METRO</text><rect x="750" y="262" width="48" height="30" fill="#f4ece0" stroke="#e07a1a"/><text x="774" y="282" text-anchor="middle" fill="#1a1410" font-size="12" font-family="Helvetica" font-weight="700">13</text><text x="774" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">KIT PLAY</text><rect x="810" y="262" width="48" height="30" fill="#e07a1a"/><text x="834" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">14</text><text x="834" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">GRID VIEW</text><rect x="870" y="262" width="48" height="30" fill="#e07a1a"/><text x="894" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">15</text><text x="894" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">SAMPLER</text><rect x="930" y="262" width="48" height="30" fill="#e07a1a"/><text x="954" y="282" text-anchor="middle" fill="#fff" font-size="12" font-family="Helvetica" font-weight="700">16</text><text x="954" y="310" text-anchor="middle" fill="#6b5c4c" font-size="7" font-family="Helvetica">MIDI LEARN</text>
+  <text x="20" y="340" fill="#1a1410" font-size="11" font-family="Helvetica">Pads 1 to 16 (bottom) = the rhythm steps. SHIFT + the same pad = the menu printed under it.</text>
+  <text x="20" y="360" fill="#1a1410" font-size="11" font-family="Helvetica">Pads 5 and 13 are lighter: visual markers (beat 1 of each bar in 4/4 over 16 steps).</text>
+  <text x="20" y="380" fill="#1a1410" font-size="11" font-family="Helvetica">COPY / PASTE / CLEAR + a knob press = a whole track. The same buttons + a pad = one step.</text>
+  <text x="20" y="408" fill="#6b5c4c" font-size="10" font-family="Helvetica">Left = edit modes. Centre = screen. Right = play, record, save.</text>
+</svg>
+<figcaption>Fig. 2 — Front-panel plan. Every knob and every pad carries its number, 1 to 16.</figcaption>
+
+<h2>2.1 On the left — edit the rhythm</h2>
+<table>
+  <tr><th>Button</th><th>What you do</th></tr>
+  <tr><td><kbd>VEL</kbd></td><td>Set how hard the hit is. Higher is louder, and often brighter.</td></tr>
+  <tr><td><kbd>GATE</kbd></td><td>Set the note length. Short is percussive. Long holds the note.</td></tr>
+  <tr><td><kbd>PROB</kbd></td><td>The chance that the hit fires. At 100% it always fires. Lower, and it sometimes skips — useful on a hi-hat.</td></tr>
+  <tr><td><kbd>MICRO</kbd></td><td>Nudge the hit a little early or late, for the groove.</td></tr>
+  <tr><td><kbd>PLOCK</kbd></td><td>Lock a knob value <em>on a single step</em> (see chapter 6).</td></tr>
+  <tr><td><kbd>NOTE RPT</kbd></td><td>While you hold the pad, the note repeats (a roll, a fill).</td></tr>
+  <tr><td><kbd>ARP</kbd></td><td>Turns the track’s arpeggio on or off. Hold <kbd>SHIFT</kbd> and pad 6 to edit the pattern.</td></tr>
+  <tr><td><kbd>PAT</kbd></td><td>Pick another pattern. A pad 1 to 16 is a slot. Hold the pad for a second to rename it.</td></tr>
+  <tr><td><kbd>SONG</kbd></td><td>Chain several patterns into a song.</td></tr>
+  <tr><td><kbd>METRO</kbd></td><td>Metronome click. <kbd>SHIFT</kbd> + pad 12 for level, count-in and output.</td></tr>
+  <tr><td><kbd>COPY</kbd> <kbd>PASTE</kbd> <kbd>CLEAR</kbd></td><td>With a pad: one hit. With a knob pressed: the whole track.</td></tr>
+  <tr><td><kbd>MUTE</kbd></td><td>Hold it and press a knob: that track goes silent, the hits stay in place.</td></tr>
+  <tr><td><kbd>CHORD</kbd></td><td>The track plays a chord instead of a note, using the scale set in the global settings.</td></tr>
+  <tr><td><kbd>VOLUME</kbd></td><td>Hold it: the master volume appears. Release to close.</td></tr>
+</table>
+
+<h2>2.2 On the right — play</h2>
+<table>
+  <tr><th>Button</th><th>What you do</th></tr>
+  <tr><td><kbd>PLAY</kbd></td><td>Starts playback.</td></tr>
+  <tr><td><kbd>STOP</kbd></td><td>Stops. A second press returns to the start.</td></tr>
+  <tr><td><kbd>REC</kbd></td><td>Arms recording. With <kbd>PLAY</kbd>: you record what you play.</td></tr>
+  <tr><td><kbd>TEMPO</kbd></td><td>Tap the tempo several times to set the BPM.</td></tr>
+  <tr><td><kbd>PAGE−</kbd> <kbd>PAGE+</kbd></td><td>Change the page of 16 steps (a pattern can be up to 64 steps).</td></tr>
+  <tr><td><kbd>MENU</kbd></td><td>Switches between the grid and the track settings, and back.</td></tr>
+  <tr><td><kbd>BACK</kbd></td><td>Closes the current screen and goes back.</td></tr>
+  <tr><td><kbd>SELECT</kbd></td><td>Confirms the line, or the name you are typing.</td></tr>
+  <tr><td><kbd>SHIFT</kbd></td><td>Hold it, then a pad 1–16: the menu printed under that pad.</td></tr>
+  <tr><td><kbd>SAVE</kbd> <kbd>LOAD</kbd></td><td>Save or reload a project, a track, a kit.</td></tr>
+  <tr><td><kbd>UNDO</kbd> <kbd>REDO</kbd></td><td>Undo or redo the last change.</td></tr>
+  <tr><td><kbd>PANIC</kbd></td><td>Cuts stuck notes immediately.</td></tr>
+  <tr><td><kbd>KBD</kbd></td><td>The 16 pads become a keyboard. The scale comes from the global settings.</td></tr>
+</table>
+
+<h2>2.3 Knobs 1 to 16</h2>
+<p>The black row above the pads. Knob 1 belongs to track 1, knob 16 to track 16.</p>
+<ul>
+  <li><strong>Turn</strong> — you change the parameter shown for that knob (filter, decay, track volume…).</li>
+  <li><strong>Press</strong> — you select that track. This is the gesture that changes tracks.</li>
+  <li><strong><kbd>SHIFT</kbd> + press</strong> — opens the Euclidean sequencer for that track (chapter 6.6).</li>
+</ul>
+<p>You can turn the knobs while the machine is playing.</p>
+
+<h2>2.4 SHIFT + pads 1 to 16</h2>
+<p>Hold <kbd>SHIFT</kbd> and press the pad whose name is printed underneath. When the Ableton bridge is on (chapter 21), some of these menus control Live instead of the machine.</p>
+<table>
+  <tr><th>Pad</th><th>Menu</th><th>What it is for</th><th>In Ableton mode</th></tr>
+  <tr><td>1</td><td>MIXER</td><td>Volumes, pans, sends, outputs, FX returns (chapter 13).</td><td>Live’s mixer</td></tr>
+  <tr><td>2</td><td>ENGINE</td><td>The sound pages of the track (chapters 10 and 11).</td><td>The track’s Live plugin</td></tr>
+  <tr><td>3</td><td>GLOBAL</td><td>Tempo, scale, swing, sends, length… (chapter 19).</td><td>—</td></tr>
+  <tr><td>4</td><td>FX</td><td>AUX FX: detailed delay and reverb (chapter 14).</td><td>—</td></tr>
+  <tr><td>5</td><td>MASTER FX</td><td>Effects on the whole mix, DUB console (chapter 14).</td><td>—</td></tr>
+  <tr><td>6</td><td>ARP</td><td>The track’s arpeggiator (chapter 16).</td><td>—</td></tr>
+  <tr><td>7</td><td>MIDI CFG</td><td>Clock, MIDI ports, host keyboard, Ableton (chapter 17).</td><td>—</td></tr>
+  <tr><td>8</td><td>BROWSER</td><td>Load a sample, or an instrument for the multisample player.</td><td>Live’s browser</td></tr>
+  <tr><td>9</td><td>SET TRACK</td><td>The track’s engine, length, output and name (chapter 9).</td><td>—</td></tr>
+  <tr><td>10</td><td>QUANTIZE</td><td>Recording quantize grid.</td><td>—</td></tr>
+  <tr><td>11</td><td>TRACK FX</td><td>The track’s insert effects (chapter 14).</td><td>Live device</td></tr>
+  <tr><td>12</td><td>METRO</td><td>Metronome (chapter 18).</td><td>Live’s metronome</td></tr>
+  <tr><td>13</td><td>KIT PLAY</td><td>The pads play the tracks as a kit.</td><td>Live Drum Rack</td></tr>
+  <tr><td>14</td><td>GRID</td><td>The 8-track × 16-step grid (chapter 7).</td><td>—</td></tr>
+  <tr><td>15</td><td>SAMPLER</td><td>Record and slice a sample (chapter 15).</td><td>—</td></tr>
+  <tr><td>16</td><td>MIDI LEARN</td><td>Short press: link a controller to a setting. Long press: the list of links.</td><td>—</td></tr>
+</table>
+
+<h1 class="ch" id="ch3">3. The touchscreen: shared rules</h1>
+<p>The screen is 800 × 480 and it is a touchscreen. Every page follows the same layout, so you can move from one to the next without learning it again.</p>
+<figure>
+  <img src="img/ecrans/engine_osc.svg" alt="DUAL VCO engine page, OSC tab">
+  <figcaption>Fig. 3 — A typical page: header, graph, eight settings numbered E1 to E8, tab bar at the bottom.</figcaption>
+</figure>
+<table>
+  <tr><th>Zone</th><th>What you find there</th></tr>
+  <tr><td>Header (top)</td><td>The page name in amber, then the track (number and name, in its colour). On the right: status chips (active effects, preset, playback…).</td></tr>
+  <tr><td>Graph</td><td>A live picture of what you are adjusting: waveform, filter curve, envelope, LFO, echoes…</td></tr>
+  <tr><td>Boxes E1 to E8 (or E1 to E16)</td><td>Each box carries the red number of the knob that sets it. Knob 1 sets E1, knob 2 sets E2, and so on. The active box has an amber outline.</td></tr>
+  <tr><td>Help line</td><td>Just above the tabs, a grey reminder of the gestures on this page.</td></tr>
+  <tr><td>Bottom bar</td><td>Five tabs between two arrows <strong>&lt;</strong> and <strong>&gt;</strong>. The lit tab is the page on screen. The arrows step through pages or groups of tracks.</td></tr>
+</table>
+<h2>3.1 Gestures</h2>
+<ul>
+  <li><strong>Touch a box</strong>: it becomes active.</li>
+  <li><strong>Drag on a box</strong> up or down: the value changes, as with a knob.</li>
+  <li><strong>Touch twice</strong> a list box (wave type, destination, source): the full list opens.</li>
+  <li><strong>Touch a tab</strong>: the page changes. The arrows do the same, one step at a time.</li>
+  <li><strong>The NAV encoder</strong> and the panel arrows work everywhere, as well as touch: NAV picks the line or the box, the arrows change page.</li>
+  <li><kbd>BACK</kbd> closes the page and returns to the previous screen.</li>
+</ul>
+<div class="tip">
+  <strong>The five tabs</strong>
+  Bottom bars always have five tabs. They will match the five buttons placed under the screen on the next version of the hardware.
+</div>
+
+<h1 class="ch" id="ch4">4. A first sound</h1>
+<ol>
+  <li>Switch the machine on, with the SD card in place. The SEQ screen appears.</li>
+  <li>Press <strong>knob 1</strong>: track 1 is active.</li>
+  <li>Hold <kbd>SHIFT</kbd> and <strong>pad 9</strong> (SET TRACK). On the <strong>ENGINE</strong> line, choose <strong>DRUMS › KICK</strong>.</li>
+  <li><kbd>BACK</kbd>. Place hits on pads 1, 5, 9 and 13.</li>
+  <li><kbd>PLAY</kbd>. Hold <kbd>SHIFT</kbd> + pad 2 and turn the knobs: you are already shaping the kick.</li>
+  <li><kbd>SAVE</kbd> when you want to keep the work.</li>
+</ol>
+<div class="tip">
+  <strong>In twenty seconds</strong>
+  Track 1 → SET TRACK → KICK → pads 1, 5, 9, 13 → PLAY. Turn TUNE and DEC.
+</div>
+
+<h1 class="ch" id="ch5">5. The SEQ screen</h1>
+<p>This is the home screen. It shows the sixteen tracks, the step you are editing, and the transport.</p>
+<figure>
+  <img src="img/ecrans/seq.svg" alt="SEQ screen">
+  <figcaption>Fig. 4 — The SEQ screen: header, 16 track cards, step editor, transport.</figcaption>
+</figure>
+<h2>5.1 The header</h2>
+<ul>
+  <li><strong>PAT</strong>: the pattern that is playing (bank and number, for example A-01).</li>
+  <li><strong>TRACK</strong>: the active track, in its colour.</li>
+  <li><strong>BPM</strong> and <strong>CLOCK</strong>: the tempo, and who provides the clock (MASTER = the machine, SLAVE = it follows an external clock).</li>
+  <li><strong>1 2 3 4</strong>: the page of 16 steps on display (a pattern is up to 64 steps).</li>
+  <li><strong>METRO</strong>: lit when the metronome is clicking.</li>
+  <li>On the right: how many voices are playing, and the processor load.</li>
+</ul>
+<h2>5.2 The track cards</h2>
+<p>Sixteen cards, two rows of eight. Each card shows the number, the track name in its colour, and the engine in small type. A coloured dot lights when the track plays, a <strong>MUTE</strong> tag when it is muted. Touch a card to select the track, the same as pressing its knob.</p>
+<h2>5.3 The step editor</h2>
+<p>Six boxes for the selected step: <strong>STEP</strong> (its number), <strong>NOTE</strong>, <strong>VELO</strong> (strength), <strong>PROB</strong> (chance of playing), <strong>GATE</strong> (length in steps) and <strong>MICRO</strong> (offset in milliseconds). Drag on a box to set it, or hold the step’s pad and turn the matching knob.</p>
+<h2>5.4 Transport</h2>
+<table>
+  <tr><th>Button</th><th>Role</th></tr>
+  <tr><td>PLAY</td><td>Starts and stops playback (green while it runs).</td></tr>
+  <tr><td>REC</td><td>Arms recording (red).</td></tr>
+  <tr><td>AUTO / TRACK</td><td>Record mode: AUTO follows the active track, TRACK stays on the chosen track.</td></tr>
+  <tr><td>KBD / KIT</td><td>The pads become a keyboard, or a drum kit.</td></tr>
+  <tr><td>LEN</td><td>Number of steps on the track.</td></tr>
+  <tr><td>CH</td><td>MIDI channel of the track.</td></tr>
+  <tr><td>&lt; PAGE · PAGE &gt;</td><td>Previous or next page of 16 steps.</td></tr>
+  <tr><td>REPEAT · ARP · QUANT</td><td>State of note repeat, the arpeggio, and the quantize grid.</td></tr>
+</table>
+
+<h1 class="ch" id="ch6">6. Writing a rhythm</h1>
+<p>A <em>trig</em> (a hit) is an event on a step: the note fires with its strength, its length, its pitch, a chance of playing, a small offset, and optionally parameter values that exist only on that step.</p>
+<p>Pad off → you place a hit. Pad on → you remove it.</p>
+<h2>6.1 Editing a step</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>NOTE</td><td>Pitch of the step. If the scale is on (GLOBAL › SCALE), the knob moves from note to note inside the scale: two knob clicks per note, so values do not skip by accident.</td></tr>
+  <tr><td>VELO</td><td>Strength of the hit. Harder is often brighter.</td></tr>
+  <tr><td>PROB</td><td>Chance that the hit fires. At 100% it always fires. Lower, and it sometimes skips: useful on a hi-hat.</td></tr>
+  <tr><td>GATE</td><td>Note length, in steps (from 1/2 step to 64 steps). Turn quickly and the step grows, up to a whole step per click. A new note on the same pitch always retriggers the sound, even if the previous one is still held.</td></tr>
+  <tr><td>MICRO</td><td>Nudge the hit early or late, for the groove.</td></tr>
+</table>
+<h2>6.2 Locking a setting on a step (p-lock)</h2>
+<p>You want the filter to open only on step 5?</p>
+<ol>
+  <li>Hold pad 5.</li>
+  <li>Turn the filter knob (or drag its box on the screen).</li>
+  <li>Release: that value exists only on this step. The other steps keep the track’s setting.</li>
+</ol>
+<p><kbd>PLOCK</kbd> opens the list of locks on the track. Touch a setting to see its curve: the <strong>AUTOMATION</strong> page.</p>
+<figure>
+  <img src="img/ecrans/plock_curve.svg" alt="AUTOMATION page of a p-lock">
+  <figcaption>Fig. 5 — AUTOMATION: each filled dot is a locked step. Draw with a finger to write a curve across the steps.</figcaption>
+</figure>
+<ul>
+  <li><strong>Draw with a finger</strong> on the area: you lock the steps under your finger.</li>
+  <li><strong>Knobs 1 to 16</strong>: the value of the step with the same number.</li>
+  <li>Tabs: <strong>LIST</strong> (back to the list), <strong>CURVE</strong>, step page, <strong>CLEAR</strong> (clears the locks of this setting), <strong>CLOSE</strong>.</li>
+</ul>
+<p>While recording, turning a knob writes the value onto the step that is passing: the same idea.</p>
+<h2>6.3 Copy, paste, clear</h2>
+<ul>
+  <li><kbd>COPY</kbd> + pad: copies that hit (note, strength, length, chance, offset, locks).</li>
+  <li><kbd>PASTE</kbd> + pad: pastes it onto another step.</li>
+  <li><kbd>CLEAR</kbd> + pad: erases it, locks included.</li>
+  <li><kbd>COPY</kbd> + a knob press: copies the whole track (sound, settings, name, rhythm).</li>
+  <li><kbd>PASTE</kbd> + a knob press: pastes onto another track.</li>
+  <li><kbd>CLEAR</kbd> + a knob press: clears the hits on the track. The sound stays.</li>
+</ul>
+<p>Copying a hit and copying a track use two separate clipboards.</p>
+<h2>6.4 Scale, chords, swing</h2>
+<ul>
+  <li><strong>Scale</strong>: GLOBAL › SCALE, SCALE KEY, SCALE TYPE. Notes you play and edit snap to the scale.</li>
+  <li><kbd>CHORD</kbd>: the track plays a chord instead of a note (CHORD in TRACK). How many notes are held depends on the POLY line.</li>
+  <li><strong>Swing</strong>: a global swing (GLOBAL › SWING) and a swing per track (TRACK › SWING, or GLB to follow the global one).</li>
+</ul>
+<h2>6.5 Recording what you play</h2>
+<p><kbd>REC</kbd> arms recording, <kbd>PLAY</kbd> starts it. What you play on the pads, on a MIDI keyboard or on a USB keyboard lands on the grid. <kbd>SHIFT</kbd> + pad 10 chooses the quantize grid: a row of eight values, touch one. Notes snap to that grid.</p>
+<h2>6.6 The Euclidean sequencer</h2>
+<p>Hold <kbd>SHIFT</kbd> and press a track’s knob. The <strong>EUCLID</strong> screen opens. Eight circles show tracks 1 to 8, or 9 to 16 with the chip at the top right. The chosen circle has an amber outline. The white dot follows playback. Under the circles, eight boxes: knobs 1 to 8.</p>
+<p>The pattern places hits as evenly as possible across the length of the track. It does not rewrite the pattern: it only chooses which steps sound. A step that is already written keeps its note, its strength and its locks. An empty step that lands on a hit plays the track’s root note, velocity 100. The other steps stay silent, even if they contain a hit.</p>
+<p>These settings belong to the project, not to one pattern. They stay when you change pattern, and <kbd>SAVE</kbd> › PROJECT keeps them.</p>
+<h3>The eight knobs</h3>
+<table>
+  <tr><th>Box</th><th>Role</th></tr>
+  <tr><td>E1 STEPS</td><td>Length of the track, up to 64 steps. This is the same value as TRACK › STEPS. The circle and the pads follow this length.</td></tr>
+  <tr><td>E2 HITS</td><td>Number of hits in the loop. At 0, the track is silent while the pattern is on.</td></tr>
+  <tr><td>E3 ROT</td><td>Rotates the rhythm. The first hit lands on this step. The order of the phrase notes does not change.</td></tr>
+  <tr><td>E4 ON</td><td>Turns the pattern on or off. <kbd>SELECT</kbd> does the same on the track on screen. Already on this page, <kbd>SHIFT</kbd> + a knob selects that track and toggles its pattern.</td></tr>
+  <tr><td>E5 LEN</td><td><strong>OFF</strong>: rhythm only. <strong>1 to 16</strong>: a phrase of that length, for a synth, the sampler, or MIDI OUT.</td></tr>
+  <tr><td>E6 DEG</td><td>Starting degree in the GLOBAL scale. <strong>1</strong> is the root.</td></tr>
+  <tr><td>E7 MOVE</td><td>Phrase interval, from −7 to +7. <strong>+1</strong> steps up one degree on each note. Scale off, or type CHROM: semitones from the root note.</td></tr>
+  <tr><td>E8 OCT</td><td>0, 1 or 2 octaves above the root.</td></tr>
+</table>
+<p>Touch a box: the left half lowers the value, the right half raises it. The ON box toggles. The NAV encoder moves to the next track. <kbd>BACK</kbd> returns to the grid. Turn the knobs steadily: each click lands on one value.</p>
+<h3>A melody or a chord progression</h3>
+<p>Set LEN above 0. The scale is the one in GLOBAL (SCALE, SCALE KEY, SCALE TYPE).</p>
+<ul>
+  <li><kbd>CHORD</kbd> off, or the track in MONO: each hit takes the next note of the phrase. The phrase restarts at the beginning with <kbd>PLAY</kbd>, and after LEN notes. ROT moves the rhythm; the notes stay in the same order.</li>
+  <li><kbd>CHORD</kbd> on, and the track is not MONO: the loop is split into LEN slices. The hits in one slice play the same chord, on that slice’s degree, with the chord type chosen in TRACK › CHORD.</li>
+</ul>
+<p>On a drum track, LEN, DEG, MOVE and OCT do not change the pitch: you hear the rhythm, at the root note. A SKANK, program, MIDI CTRL, AUDIO IN or SEND track does not generate a phrase.</p>
+<h3>Writing the pattern into the steps</h3>
+<p>On the EUCLID page, the pads show the hits of the current page. A lit pad is a hit, the white pad is the playhead. <kbd>SHIFT</kbd> + a pad edits that step by hand, as on the grid.</p>
+<ul>
+  <li><strong>Hold a pad for half a second</strong> writes only that step. The screen shows <strong>EUC PAS</strong>. Generation continues on the other hits, and this step keeps the written note. <strong>EUC RIEN</strong> means the pad is not a hit, or the track cannot store this step (LEN is OFF on a synth).</li>
+  <li><strong>Touch the circle of the already selected track twice</strong> copies every hit. The screen shows <strong>EUC FIXE</strong>. On a synth, LEN returns to OFF: the written notes are what you hear. On a drum track, each empty hit becomes a step (root note, velocity 100). A step that was already written keeps its note and its strength.</li>
+</ul>
+<p>The pattern can stay on after the copy. Steps that were not hits are still in the pattern: they play again if you turn EUCLID off.</p>
+
+<h1 class="ch" id="ch7">7. The grid (GRID)</h1>
+<p><kbd>SHIFT</kbd> + pad 14. Eight tracks and sixteen steps at a glance.</p>
+<figure>
+  <img src="img/ecrans/grid.svg" alt="GRID screen">
+  <figcaption>Fig. 6 — GRID: the height of each bar is the strength of the hit. The white frame follows playback.</figcaption>
+</figure>
+<ul>
+  <li><strong>Touch a row</strong>: selects the track.</li>
+  <li><strong>Touch a step</strong>: turns the hit on or off. <strong>Drag</strong> on a step: sets its strength.</li>
+  <li>Tabs <strong>T01-08</strong> / <strong>T09-16</strong>: the group of tracks on screen.</li>
+  <li><strong>MUTE</strong> / <strong>SOLO</strong>: a touch on a row mutes the track, or lets it play alone.</li>
+  <li><strong>PAGE</strong>: the page of 16 steps, for longer patterns.</li>
+</ul>
+
+<h1 class="ch" id="ch8">8. Patterns and song</h1>
+<h2>8.1 Patterns</h2>
+<p><kbd>PAT</kbd> opens the PATTERNS page: 8 banks (A to H) of 8 patterns.</p>
+<figure>
+  <img src="img/ecrans/patterns.svg" alt="PATTERNS page">
+  <figcaption>Fig. 7 — PATTERNS: the pattern that is playing has a green outline, the one waiting its turn has an amber outline.</figcaption>
+</figure>
+<ul>
+  <li><strong>Touch a slot</strong>: the pattern starts (or is created if it is empty). With <strong>QUEUE</strong>, it waits for the end of the current pattern.</li>
+  <li><strong>COPY</strong> / <strong>PASTE</strong> / <strong>CLEAR</strong>: copy, paste, or empty a pattern.</li>
+  <li><strong>RENAME</strong>, or hold the slot: rename it.</li>
+  <li>NAV or the arrows: change bank.</li>
+</ul>
+<p>GLOBAL › PAT CHANGE decides whether a new pattern starts at once (DIRECT) or at the end of the loop (END PAT).</p>
+<h2>8.2 Song</h2>
+<p><kbd>SONG</kbd> opens the SONG page: sixteen blocks in a chain.</p>
+<figure>
+  <img src="img/ecrans/song.svg" alt="SONG page">
+  <figcaption>Fig. 8 — SONG: each block is a pattern played a set number of times.</figcaption>
+</figure>
+<ul>
+  <li>Touch <strong>+</strong> or <strong>ADD</strong> to add a block. <strong>DUPLICATE</strong>, <strong>DELETE</strong>, <strong>MOVE &lt;</strong> and <strong>MOVE &gt;</strong> rearrange the list.</li>
+  <li>Boxes: <strong>PATTERN</strong>, <strong>BANK</strong>, <strong>REPEAT</strong> (how many times), <strong>PROG CH</strong> (a MIDI program change sent at the start of the block).</li>
+  <li><kbd>PLAY</kbd> plays the song from the first block. The current block has a green dot.</li>
+</ul>
+
+<h1 class="ch" id="ch9">9. Track settings (TRACK)</h1>
+<p><kbd>SHIFT</kbd> + pad 9. Fourteen lines for the active track. The bottom bar moves to the other settings: <strong>GLOBAL</strong>, <strong>MIDI</strong>, <strong>SEQ</strong>.</p>
+<figure>
+  <img src="img/ecrans/track_settings.svg" alt="TRACK page">
+  <figcaption>Fig. 9 — TRACK: the ENGINE line opens the list of engines.</figcaption>
+</figure>
+<table>
+  <tr><th>Line</th><th>What you choose</th></tr>
+  <tr><td>TYPE</td><td>AUDIO, MIDI or SEND. It follows the engine you chose.</td></tr>
+  <tr><td>ENGINE</td><td>The sound of the track. The list is grouped by family: DRUMS, SYNTHS, SAMPLE/IN, MIDI, SEND.</td></tr>
+  <tr><td>CHANNEL</td><td>MIDI channel of the track (input and output).</td></tr>
+  <tr><td>STEPS</td><td>Length of the track, up to 64 steps. Tracks of different lengths make polyrhythms.</td></tr>
+  <tr><td>SWING</td><td>Swing for this track, or GLB to follow the global swing.</td></tr>
+  <tr><td>CHORD</td><td>A single note (MONO) or a chord type.</td></tr>
+  <tr><td>ROOT</td><td>Base note and octave. On a MIDI CTRL track, this is the CC number.</td></tr>
+  <tr><td>TRANSPOSE</td><td>Transpose of the whole track, in semitones.</td></tr>
+  <tr><td>CHOKE</td><td>Choke group: a track in the group cuts the others (open / closed hi-hat).</td></tr>
+  <tr><td>POLY</td><td>How many notes are held at once.</td></tr>
+  <tr><td>MIDI FROM</td><td>Where the track listens for MIDI (anywhere, USB, DIN, host keyboard…).</td></tr>
+  <tr><td>MIDI TO</td><td>Where it sends its notes.</td></tr>
+  <tr><td>OUTPUT</td><td>Where its sound goes: MAIN, a jack AUD3 to AUD8, or a stereo pair (chapter 12).</td></tr>
+  <tr><td>NAME</td><td>The track name (on-screen keyboard or USB keyboard).</td></tr>
+</table>
+<h2>9.1 The list of engines</h2>
+<table>
+  <tr><th>Family</th><th>Engines</th></tr>
+  <tr><td>DRUMS</td><td>KICK · SNARE · HI-HAT · CYMBAL · TOM · BELL · PERC · SYNARE</td></tr>
+  <tr><td>SYNTHS</td><td>SID · KARPLUS · WAVETABLE · DUAL VCO · TB-303 · FM 2OP · HAMMOND · SUB BASS · MULTISAMPLE (multisample player) · CHIP 8BIT</td></tr>
+  <tr><td>SAMPLE/IN</td><td>SAMPLER · SAMPLER KIT · SKANK · AUDIO IN (two tracks at most)</td></tr>
+  <tr><td>MIDI</td><td>MIDI OUT · MIDI CTRL</td></tr>
+  <tr><td>SEND</td><td>DELAY · REVERB · THRU</td></tr>
+</table>
+
+<h1 class="ch" id="ch10">10. Synth pages: OSC, ENV, FILT, LFO</h1>
+<p><kbd>SHIFT</kbd> + pad 2 opens the track’s engine. Synths and drums share the same five-tab layout. Only the <strong>OSC</strong> tab changes from one engine to the next (chapter 11). The other pages are the same everywhere.</p>
+<table>
+  <tr><th>Tab</th><th>Contents</th></tr>
+  <tr><td>OSC</td><td>The source of the sound: what gives the engine its character.</td></tr>
+  <tr><td>ENV</td><td>The volume envelope: <strong>ATK</strong> (attack), <strong>DEC</strong> (decay), <strong>SUS</strong> (sustain), <strong>REL</strong> (release), and <strong>DRV</strong> (output drive).</td></tr>
+  <tr><td>FILT</td><td>The track’s filter and its envelope.</td></tr>
+  <tr><td>LFO1 · LFO2</td><td>Two modulations, slow or fast, aimed at any setting.</td></tr>
+</table>
+<h2>10.1 The filter (FILT)</h2>
+<figure>
+  <img src="img/ecrans/engine_filt.svg" alt="FILT page">
+  <figcaption>Fig. 10 — FILT: the filter curve on the left, its envelope on the right.</figcaption>
+</figure>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>TYPE</td><td><strong>OFF</strong>, <strong>LADDER</strong> (4-pole low-pass with an analog character; it saturates when you push it), <strong>LP</strong> (low-pass), <strong>BP</strong> (band-pass), <strong>HP</strong> (high-pass), <strong>SID</strong> (the SID chip’s filter), <strong>303</strong> (the acid-line filter).</td></tr>
+  <tr><td>CUT</td><td>Cutoff frequency.</td></tr>
+  <tr><td>RES</td><td>Resonance: the filter sings around the cutoff.</td></tr>
+  <tr><td>FENV</td><td>How much envelope is sent to the filter (positive or negative).</td></tr>
+  <tr><td>FATK · FDEC · FSUS · FREL</td><td>The filter envelope: attack, decay, sustain, release.</td></tr>
+</table>
+<h2>10.2 The LFOs</h2>
+<figure>
+  <img src="img/ecrans/engine_lfo.svg" alt="LFO1 page">
+  <figcaption>Fig. 11 — LFO1: the drawn shape follows the speed and the depth.</figcaption>
+</figure>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>SPD · MULT</td><td>Speed, and a multiplier locked to the tempo.</td></tr>
+  <tr><td>FADE</td><td>The LFO fades in (or fades out).</td></tr>
+  <tr><td>DEST</td><td>What it modulates: an engine setting, AMP, FILT, VOL, PAN, SND1 or SND2.</td></tr>
+  <tr><td>WAVE</td><td>TRI, SIN, SQR, SAW, EXP, RAMP, RND (random).</td></tr>
+  <tr><td>SPH</td><td>Starting phase.</td></tr>
+  <tr><td>MODE</td><td><strong>FRE</strong> free · <strong>TRG</strong> restarts on every note · <strong>HLD</strong> holds one value per note · <strong>ONE</strong> a single cycle · <strong>HLF</strong> a half cycle.</td></tr>
+  <tr><td>DEP</td><td>Depth, positive or negative.</td></tr>
+</table>
+
+<h1 class="ch" id="ch11">11. The engines, one by one</h1>
+<p>This chapter describes the <strong>OSC</strong> tab of each engine: what makes it unique. The ENV, FILT and LFO pages are described in chapter 10.</p>
+
+<h2>11.1 Drums (DRUMS)</h2>
+<p>Each instrument has its sound page, then the envelope, the filter and one LFO (<strong>RATE</strong>, <strong>DEPT</strong>, <strong>DEST</strong>, <strong>WAVE</strong>, <strong>RST</strong>: restart on every hit, or free). <strong>AATK</strong> / <strong>ADEC</strong> are the attack and decay of the volume.</p>
+<table>
+  <tr><th>Engine</th><th>Variants</th><th>Sound settings</th></tr>
+  <tr><td>KICK</td><td>Analog BD</td><td><strong>DEC</strong> length · <strong>TUNE</strong> pitch · <strong>SWEEP</strong> pitch drop on the attack · <strong>PUNCH</strong> click · <strong>DRIVE</strong> saturation · <strong>AATK</strong></td></tr>
+  <tr><td></td><td>FM BD</td><td><strong>DEC</strong> · <strong>RATIO</strong> operator ratio · <strong>INDEX</strong> amount of FM · <strong>FM DEC</strong> length of the FM · <strong>FEED</strong> feedback · <strong>AATK</strong></td></tr>
+  <tr><td>SNARE</td><td>Hybrid</td><td><strong>SNAP</strong> tone · <strong>DEC</strong> · <strong>TUNE</strong> · <strong>XTRA</strong> character · <strong>CLCK</strong> stick · <strong>AATK</strong> · <strong>ADEC</strong> · <strong>BODY</strong> body</td></tr>
+  <tr><td></td><td>Model</td><td><strong>SNAR</strong> tone · <strong>DEC</strong> · <strong>TUNE</strong> · <strong>BODY</strong> · <strong>STRK</strong> strike · <strong>BRGT</strong> brightness · <strong>DROP</strong> pitch drop · <strong>TONE</strong></td></tr>
+  <tr><td>HI-HAT</td><td>open / closed</td><td><strong>SNAP</strong> · <strong>DEC</strong> · <strong>TUNE</strong> · <strong>TONE</strong> · <strong>ACNT</strong> accent · <strong>AATK</strong> · <strong>ADEC</strong> · <strong>METL</strong> metal</td></tr>
+  <tr><td>CYMBAL</td><td>CRSH · RIDE · FX</td><td><strong>TYPE</strong> · <strong>TUNE</strong> · <strong>METL</strong> · <strong>NOIS</strong> noise · <strong>DEC</strong> · <strong>AATK</strong> · <strong>808</strong> 808 colour</td></tr>
+  <tr><td>TOM</td><td>LOW · MID · HIGH</td><td><strong>TYPE</strong> · <strong>TUNE</strong> · <strong>SWEP</strong> pitch drop · <strong>DEC</strong> · <strong>AATK</strong> · <strong>SKIN</strong> head</td></tr>
+  <tr><td>BELL</td><td>CB1 · CB2 · CB3</td><td><strong>TYPE</strong> · <strong>TUNE</strong> · <strong>METL</strong> · <strong>HARM</strong> harmonic · <strong>DEC</strong> · <strong>AATK</strong> · <strong>808</strong></td></tr>
+  <tr><td>PERC</td><td>CLAV · RIM · PERC · RS808</td><td><strong>TYPE</strong> · <strong>TUNE</strong> · <strong>BODY</strong> · <strong>SHRP</strong> attack · <strong>DEC</strong></td></tr>
+  <tr><td>SYNARE</td><td>DISCO · ZAP · NOIS</td><td><strong>TYPE</strong> · <strong>TUNE</strong> · <strong>SWEP</strong> · <strong>OSC2</strong> second oscillator · <strong>O1</strong> / <strong>O2</strong> levels · <strong>DEC</strong> · <strong>NOIS</strong> noise</td></tr>
+</table>
+<div class="tip">
+  <strong>An open hi-hat and a closed one</strong>
+  Put two HI-HAT tracks in the same CHOKE group (TRACK page): the closed hat cuts the open one, as on a real kit.
+</div>
+
+<h2>11.2 SID</h2>
+<p>The grain of a 1980s computer chip: mixed waveforms, hard sync, ring modulation.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>WAVE</td><td>Saw, square, pulse, triangle, noise, or mixes of those.</td></tr>
+  <tr><td>PW</td><td>Pulse width.</td></tr>
+  <tr><td>TUN · GLI</td><td>Tuning and glide.</td></tr>
+  <tr><td>CRSH</td><td>Digital grit.</td></tr>
+  <tr><td>SYNC · RING</td><td>Hard sync and ring modulation: metallic, aggressive sounds.</td></tr>
+  <tr><td>CHIP</td><td>The chip model and its character.</td></tr>
+</table>
+<p>With the <strong>SID</strong> filter (FILT page), you have the full sound of the chip.</p>
+
+<h2>11.3 KARPLUS — plucked string</h2>
+<p>A virtual string excited by noise, a pluck, a hit or a bow.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>TYPE</td><td>NOISE, PLUCK, HIT or BOW: how the string is excited.</td></tr>
+  <tr><td>BRIT</td><td>Brightness of the excitation.</td></tr>
+  <tr><td>POS</td><td>Where the string is plucked (near the bridge is more nasal).</td></tr>
+  <tr><td>DEC · DAMP</td><td>Length of the resonance, and damping of the highs.</td></tr>
+  <tr><td>TUN</td><td>Tuning.</td></tr>
+  <tr><td>MUTE</td><td>Hand mute.</td></tr>
+  <tr><td>STIF</td><td>String stiffness: more metallic, more “piano”.</td></tr>
+  <tr><td>BODY · BTYP</td><td>Resonant body and its type (guitar, kora, and so on).</td></tr>
+  <tr><td>NOISE</td><td>How much noise stays in the sound.</td></tr>
+</table>
+
+<h2>11.4 WAVETABLE</h2>
+<p>Waveforms laid out on an 8 × 8 grid. You move through the grid with X and Y: the timbre slides from one shape to the next.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>BNK</td><td>The wavetable bank.</td></tr>
+  <tr><td>X · Y</td><td>Position in the grid. Modulate them with an LFO for a sound that keeps moving.</td></tr>
+  <tr><td>TUN · DRV</td><td>Tuning and drive.</td></tr>
+  <tr><td>INTP</td><td>How one cell becomes the next: smooth, or in steps (more digital).</td></tr>
+  <tr><td>LOFI</td><td>Lower resolution, for a retro grain.</td></tr>
+  <tr><td>PH</td><td>Starting phase.</td></tr>
+</table>
+
+<h2>11.5 DUAL VCO — two oscillators</h2>
+<p>A classic subtractive synth: two oscillators, a filter, envelopes. It plays up to three notes at once.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>O1WAV · O1VOL</td><td>Shape and level of oscillator 1 (saw, square, pulse, triangle, sine…).</td></tr>
+  <tr><td>O2WAV · O2VOL</td><td>Shape and level of oscillator 2.</td></tr>
+  <tr><td>DET</td><td>Detune of oscillator 2: a little to thicken the sound, a fifth or an octave for something wider.</td></tr>
+  <tr><td>PWM</td><td>Pulse width.</td></tr>
+  <tr><td>TUNE · GLIDE</td><td>Overall tuning, and glide between notes.</td></tr>
+</table>
+<p>Its internal LFOs can also aim at every engine setting (shapes, levels, filter, envelopes).</p>
+
+<h2>11.6 TB-303</h2>
+<p>The acid line: one note at a time, a filter that sings, slides and accents.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>WAVE</td><td>Saw or square.</td></tr>
+  <tr><td>TUNE</td><td>Tuning.</td></tr>
+  <tr><td>P.W.</td><td>Width of the square.</td></tr>
+  <tr><td>LVL</td><td>Level.</td></tr>
+  <tr><td>SLID</td><td>Length of the slide between two tied notes.</td></tr>
+  <tr><td>GATE</td><td>How long the notes are held.</td></tr>
+  <tr><td>ACNT</td><td>Accent strength: hard hits are sharper and open the filter.</td></tr>
+</table>
+<p>Choose the <strong>303</strong> filter in FILT, raise RES, and play with CUT and FENV. Tie two notes (a long GATE) for the slide.</p>
+
+<h2>11.7 FM 2OP</h2>
+<p>Two operators: a carrier and a modulator. The sound runs from electric piano to bell, and on to metal.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>CAR.R · MOD.R</td><td>Frequency ratios of the carrier and the modulator: the “recipe” of the timbre.</td></tr>
+  <tr><td>CAR.L · MOD.L</td><td>Levels. Raise MOD.L for more metal.</td></tr>
+  <tr><td>FB</td><td>The modulator feeds back into itself: the sound gets gritty.</td></tr>
+  <tr><td>ALGO</td><td>FM (one operator modulates the other) or ADD (both sound together).</td></tr>
+  <tr><td>TUNE</td><td>Tuning.</td></tr>
+  <tr><td>IENV · IDEC</td><td>Modulation envelope: a bright hit at the start that softens.</td></tr>
+</table>
+
+<h2>11.8 HAMMOND — organ</h2>
+<p>A drawbar organ, from a dub pad to ska.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>The 9 drawbars</td><td>The mix of harmonics, as on a real organ.</td></tr>
+  <tr><td>REG</td><td>Ready-made registrations.</td></tr>
+  <tr><td>PERC · PDEC · PLVL</td><td>Percussion (a short attack on the note), its length and its level.</td></tr>
+  <tr><td>CLICK</td><td>The click of the contacts.</td></tr>
+  <tr><td>SCAN · RATE</td><td>Scanner chorus / vibrato, and its speed.</td></tr>
+</table>
+
+<h2>11.9 SUB BASS</h2>
+<p>A round, deep bass, made for dub and sound-system music.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>TUNE</td><td>Tuning.</td></tr>
+  <tr><td>SHAP</td><td>Wave shape, from a pure sine to more harmonics.</td></tr>
+  <tr><td>SQR · SAW</td><td>Amount of added square and saw.</td></tr>
+  <tr><td>OCT · SUB</td><td>Octave, and an added sub-octave.</td></tr>
+  <tr><td>PW</td><td>Pulse width.</td></tr>
+  <tr><td>GLID</td><td>Glide between notes.</td></tr>
+  <tr><td>DRV · ACC</td><td>Drive and accent.</td></tr>
+</table>
+
+<h2>11.10 MULTISAMPLE — the multisample player</h2>
+<p>A player for acoustic instruments recorded note by note: strings, brass, woodwinds, harp, bass, piano… The instruments live on the SD card. <kbd>SHIFT</kbd> + pad 8 opens the instrument browser.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>INST</td><td>The instrument.</td></tr>
+  <tr><td>TUNE</td><td>Tuning.</td></tr>
+  <tr><td>LVL</td><td>Level.</td></tr>
+  <tr><td>BRIT</td><td>Brightness.</td></tr>
+  <tr><td>VEL</td><td>How much the playing strength changes the sound.</td></tr>
+</table>
+<p>Notes held for a long time loop by themselves. The piano is one of the instruments in the player.</p>
+
+<h2>11.11 CHIP 8BIT</h2>
+<p>The sound of a games console: two pulses, a triangle (often the bass) and a noise.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>DUTY1 · DUTY2</td><td>Width of the two pulses: 12, 25, 50 or 75%.</td></tr>
+  <tr><td>P1 · P2 · TRI · NOISE</td><td>Level of each channel.</td></tr>
+  <tr><td>NPER</td><td>Colour of the noise.</td></tr>
+  <tr><td>SWEEP</td><td>Automatic pitch sweep.</td></tr>
+  <tr><td>ARP</td><td>A very fast console-style arpeggio: 0-3-7, 0-4-7, 0-5-7, 0-7-12, 0-12, 0-4-7-12, CHORD.</td></tr>
+  <tr><td>CHIP</td><td>CLEAN, NES or NES+: how closely it imitates the console.</td></tr>
+</table>
+
+<h2>11.12 SAMPLER</h2>
+<p>Plays a file from the SD card, or a sound you recorded (chapter 15). Three tabs:</p>
+<table>
+  <tr><th>Tab</th><th>Settings</th></tr>
+  <tr><td>SMPL</td><td><strong>STRT</strong> / <strong>END</strong> start and end · <strong>TUNE</strong> · <strong>MODE</strong> (one shot, loop, or held for the length of the note) · <strong>VOL</strong> · <strong>REV</strong> reverse playback</td></tr>
+  <tr><td>EDIT</td><td><strong>STRT</strong> / <strong>END</strong> fine · <strong>ZERO</strong> snaps start and end to a zero crossing (no click) · <strong>ZOOM</strong> · <strong>PAN</strong> · <strong>NORM</strong> raises the level</td></tr>
+  <tr><td>SLCE</td><td><strong>SLCS</strong> number of slices · <strong>SLMD</strong> even slices or slices on the attacks · <strong>SENS</strong> detection sensitivity</td></tr>
+</table>
+
+<h2>11.13 SAMPLER KIT</h2>
+<p>A sample kit: each pad plays its own sound. Pick the pad with <strong>PAD</strong>, then set it: <strong>TUNE</strong>, <strong>LEVEL</strong>, <strong>CHOKE</strong> (choke group), <strong>MODE</strong>, <strong>VOL</strong>, <strong>ROUTE</strong>, <strong>STRT</strong> / <strong>END</strong>, <strong>ZCROSS</strong>, <strong>ZOOM</strong>, <strong>PAN</strong>.</p>
+
+<h2>11.14 SKANK</h2>
+<p>A synthesized reggae off-beat guitar.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>MODE</td><td>The chord type.</td></tr>
+  <tr><td>STROKE</td><td>The gesture: downstroke, upstroke, muted…</td></tr>
+  <tr><td>TUNE · DAMP</td><td>Tuning, and string damping.</td></tr>
+  <tr><td>HUMAN</td><td>Human unevenness in the playing.</td></tr>
+  <tr><td>VOL · DLY · REV</td><td>Level, and direct sends to the delay and the reverb.</td></tr>
+</table>
+
+<h2>11.15 AUDIO IN — line input</h2>
+<p>Brings the stereo line input into a track. Two AUDIO IN tracks at most.</p>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>TRIM</td><td>Input gain.</td></tr>
+  <tr><td>MODE</td><td>MONITOR: you only listen. RETURN: the signal enters the mix (an external effect return).</td></tr>
+  <tr><td>SRC</td><td>Both channels, left only, or right only.</td></tr>
+</table>
+<p>The track gets the filter, the envelope, the effects and the sends, like an instrument.</p>
+
+<h2>11.16 MIDI OUT and MIDI CTRL</h2>
+<p>These tracks have no internal sound. <strong>MIDI OUT</strong> sends notes, <strong>MIDI CTRL</strong> sends controller values (CC), to the output chosen in MIDI TO. Their page is called MIDI TRACK.</p>
+<figure>
+  <img src="img/ecrans/midi_track.svg" alt="MIDI TRACK page">
+  <figcaption>Fig. 12 — MIDI TRACK: the row of 16 steps, then the settings of the chosen step.</figcaption>
+</figure>
+<table>
+  <tr><th>Tab</th><th>Boxes</th></tr>
+  <tr><td>NOTE</td><td><strong>SEND NOTE</strong> (on / off) · <strong>CHANNEL</strong> · <strong>ROOT</strong> · <strong>STEP NOTE</strong></td></tr>
+  <tr><td>CC</td><td><strong>SEND CC</strong> · <strong>CHANNEL</strong> · <strong>CC #</strong> controller number · <strong>STEP VAL</strong> step value · <strong>CTRL MODE</strong></td></tr>
+  <tr><td>PROG</td><td><strong>SEND PC</strong> · <strong>CHANNEL</strong> · <strong>BANK</strong> · <strong>SUB</strong> · <strong>PROGRAM</strong></td></tr>
+</table>
+<p>Touch a step in the row to edit it. Hold <kbd>SONG</kbd> (when you are not in song mode) to send sixteen CCs at once with the sixteen knobs: useful for teaching macros to a piece of software.</p>
+
+<h2>11.17 DELAY, REVERB, THRU</h2>
+<p>These are not instruments: a track of this type carries an effect send. DELAY and REVERB are set in AUX FX (chapter 14). THRU sends the signal unchanged to the jack chosen in OUTPUT: that is the path to an external effect.</p>
+
+<h1 class="ch" id="ch12">12. Audio routing</h1>
+<p>The diagram below shows the path of the sound, from each track to the jacks.</p>
+<figure>
+  <img src="img/routage-audio.svg" alt="Audio routing diagram" style="background:#fbf6ee">
+  <figcaption>Fig. 13 — NOMALAKON audio routing. Orange: the track sounds. Blue and purple: sends S1 and S2 to returns A and B. Green: the line input.</figcaption>
+</figure>
+<h2>12.1 The track channel</h2>
+<p>Each track goes, in order, through its <strong>voice</strong> (the engine), its <strong>filter</strong>, its <strong>volume envelope</strong> with the saturation, its <strong>insert effects</strong> (TRACK FX), then its <strong>volume and pan</strong>. LFOs, p-locks and automation can act on each of these stages.</p>
+<p>At the output of the channel, the sound goes:</p>
+<ul>
+  <li>to <strong>MAIN</strong>, the main mix (the default);</li>
+  <li>or straight to a jack <strong>AUD3 to AUD8</strong>, or a stereo pair, if you chose that in OUTPUT;</li>
+  <li>and, in parallel, to the effect returns through sends <strong>S1</strong> and <strong>S2</strong>.</li>
+</ul>
+<h2>12.2 The FX returns</h2>
+<p><strong>Return A</strong> receives send S1 from every track, <strong>return B</strong> receives send S2. Each return carries an effect you choose: <strong>DELAY</strong>, <strong>TAPE</strong> (tape delay), <strong>REVERB</strong>, <strong>SPRING</strong> (spring reverb) or <strong>THRU</strong> (no effect, to send out to a pedal). A return can send into the other (A &gt; B, B &gt; A); a delay sent into itself sets its feedback (FEEDBACK).</p>
+<p>The machine has one delay engine and one reverb engine: if you put on return B the effect already on A, the two returns swap their effects.</p>
+<h2>12.3 The master</h2>
+<p>The MAIN sum goes through the <strong>DUB</strong> console (which can also take the line input), receives returns A and B and the metronome, then goes through the <strong>master volume</strong>, the <strong>MASTER FX</strong> and a <strong>soft limiter</strong>. The result comes out at the same time on <strong>AUD1 / AUD2</strong> and on <strong>USB audio</strong>: you hear the same thing on the speakers and in the computer.</p>
+<h2>12.4 An external effect: send, process, bring back</h2>
+<ol>
+  <li>MIXER › RETURNS page: put <strong>THRU</strong> on return A, and choose its output (<strong>A OUT</strong>), for example AUD5.</li>
+  <li>In the mixer, raise <strong>S1</strong> on the tracks you want to process.</li>
+  <li>Cable AUD5 to the input of your pedal or effect.</li>
+  <li>Cable the effect output to the line input. On a free track, choose <strong>AUDIO IN</strong>, MODE <strong>RETURN</strong>.</li>
+  <li>Balance that return track in the mixer like a normal track.</li>
+</ol>
+<div class="tip">
+  <strong>Example</strong>
+  The 303 on track 6, S1 fully up, return A as THRU to AUD5, a cable to a tape delay, the delay coming back into the line input, track 16 as AUDIO IN RETURN. The 303 stays dry in the mix, and the analog delay arrives on track 16.
+</div>
+
+<h1 class="ch" id="ch13">13. The mixer and the FX returns</h1>
+<p><kbd>SHIFT</kbd> + pad 1. Three pages, stepped through with the arrows: <strong>T01-08</strong>, <strong>T09-16</strong> and <strong>RETURNS</strong>.</p>
+<figure>
+  <img src="img/ecrans/mixer.svg" alt="MIXER page">
+  <figcaption>Fig. 14 — MIXER, tracks 1 to 8: pan, sends S1 and S2, fader and meter, mute and output.</figcaption>
+</figure>
+<p>Each channel shows the track’s colour and name, its pan, its sends S1 and S2, its fader with the meter, the <strong>M</strong> button (mute) and its output. The bottom bar chooses what the knobs set:</p>
+<table>
+  <tr><th>Layer</th><th>Knobs 1 to 8 set…</th></tr>
+  <tr><td>VOL</td><td>the volume of each track;</td></tr>
+  <tr><td>PAN</td><td>the pan;</td></tr>
+  <tr><td>SND1</td><td>the send to return A;</td></tr>
+  <tr><td>SND2</td><td>the send to return B;</td></tr>
+  <tr><td>OUT</td><td>the output: MAIN, AUD3 to AUD8, or a stereo pair.</td></tr>
+</table>
+<p>On the screen, drag a fader, a pan or a send to set it, and touch M to mute the track.</p>
+<h2>13.1 The RETURNS page</h2>
+<figure>
+  <img src="img/ecrans/mixer_returns.svg" alt="MIXER RETURNS page">
+  <figcaption>Fig. 15 — RETURNS: the two effect returns, their chain, and the eight settings E1 to E8.</figcaption>
+</figure>
+<ul>
+  <li>Each panel shows the return path: <strong>S1 IN → effect → output</strong>.</li>
+  <li>Touch the effect box (or the <strong>A FX</strong> / <strong>B FX</strong> tab) to choose DELAY, TAPE, REVERB, SPRING or THRU.</li>
+  <li><strong>A OUT</strong> / <strong>B OUT</strong>: the return’s output, MAIN or an AUD jack.</li>
+  <li>Knobs 1 to 4: <strong>VOL</strong>, <strong>PAN</strong> and the two sends of return A. Knobs 5 to 8: the same for return B.</li>
+  <li>On a delay, the send back into itself is called <strong>FEEDBACK</strong>.</li>
+  <li><strong>FX EDIT</strong> opens the detailed settings of the effect (AUX FX).</li>
+</ul>
+<div class="warn">
+  <strong>Loop A ⇄ B</strong>
+  If A sends into B and B into A at the same time, the screen shows “A &lt;&gt; B LOOP - LIMITED”. The machine limits the loop so it does not run away, but raise these sends carefully.
+</div>
+
+<h1 class="ch" id="ch14">14. Effects</h1>
+<p>There are three stages of effects: the <strong>insert effects</strong> of each track, the shared <strong>returns</strong> (delay and reverb), and the <strong>master</strong>.</p>
+<h2>14.1 TRACK FX — the track effects</h2>
+<p><kbd>SHIFT</kbd> + pad 11. Five effects in series, one tab each. The chips in the header light for the ones that are on.</p>
+<figure>
+  <img src="img/ecrans/track_fx.svg" alt="TRACK FX page, WAH tab">
+  <figcaption>Fig. 16 — TRACK FX, WAH tab: the curve shows the wah band.</figcaption>
+</figure>
+<table>
+  <tr><th>Tab</th><th>Settings</th><th>Effect</th></tr>
+  <tr><td>FILT</td><td>HIGH PASS</td><td>Cuts the low end: useful to lift a sound off the kick.</td></tr>
+  <tr><td>EQ</td><td>LOW · HIGH</td><td>Low / high equaliser.</td></tr>
+  <tr><td>DRIVE</td><td>DRIVE</td><td>Saturation.</td></tr>
+  <tr><td>PHASE</td><td>RATE · DEPTH · FDBK · MIX</td><td>Phaser: speed, depth, feedback, mix.</td></tr>
+  <tr><td>WAH</td><td>MIX · SENS · FREQ · RESO · DECAY</td><td>Auto-wah that follows how hard you play.</td></tr>
+</table>
+<p>On a MIDI track, the page offers MIDI effects instead: transpose, octave, velocity, humanise.</p>
+<h2>14.2 AUX FX — delay and reverb</h2>
+<p><kbd>SHIFT</kbd> + pad 4, or the FX EDIT tab of the RETURNS page. Knobs 1 to 8 set the delay, knobs 9 to 13 the reverb.</p>
+<table>
+  <tr><th>Delay</th><th>Role</th></tr>
+  <tr><td>TYPE</td><td>Digital (clean echoes) or tape (echoes that degrade, more organic).</td></tr>
+  <tr><td>TIME</td><td>Time between two echoes, locked to the tempo or free (GLOBAL › DELAY TIME).</td></tr>
+  <tr><td>FEEDBACK</td><td>How many echoes come back.</td></tr>
+  <tr><td>ECHO LV</td><td>Level of the echoes.</td></tr>
+  <tr><td>HEADS · SPEED</td><td>Playback heads and tape speed (tape mode).</td></tr>
+  <tr><td>WOW · FLUTTER</td><td>Slow and fast wander of the tape.</td></tr>
+</table>
+<table>
+  <tr><th>Reverb</th><th>Role</th></tr>
+  <tr><td>TYPE</td><td>The character of the space (room, plate, spring…).</td></tr>
+  <tr><td>SIZE</td><td>Size.</td></tr>
+  <tr><td>DAMP</td><td>How quickly the highs die away.</td></tr>
+  <tr><td>LEVEL</td><td>Return level.</td></tr>
+  <tr><td>COLOR</td><td>Tint, darker or brighter.</td></tr>
+</table>
+<h2>14.3 MASTER FX — effects on the whole mix</h2>
+<p><kbd>SHIFT</kbd> + pad 5. Effects placed here act on what comes out of AUD1 / AUD2 and USB.</p>
+<figure>
+  <img src="img/ecrans/master_fx.svg" alt="MASTER FX page, COMP tab">
+  <figcaption>Fig. 17 — MASTER FX, COMP tab: the compression curve and the gain reduction.</figcaption>
+</figure>
+<table>
+  <tr><th>Tab</th><th>Settings</th><th>Effect</th></tr>
+  <tr><td>COMP</td><td>WET · SENS · RATIO · ATK (REL in sidechain) · SRC</td><td>Compressor. SRC chooses what triggers it: the master itself, or a track (the kick that makes the mix “pump”). Touch SRC twice for the list.</td></tr>
+  <tr><td>OD</td><td>WET · DRIVE · TONE</td><td>Saturation of the mix.</td></tr>
+  <tr><td>REV</td><td>WET · SIZE · DAMP</td><td>Reverb on the whole mix.</td></tr>
+  <tr><td>FILT</td><td>HIGH PASS · LOW PASS</td><td>DJ filter: cut the lows or the highs of the whole piece.</td></tr>
+  <tr><td>DUB</td><td>—</td><td>The dub console, below.</td></tr>
+</table>
+<h2>14.4 The DUB console</h2>
+<p>The DUB tab turns the master into a sound-system mixing desk. The mix is split into four bands: <strong>SUB</strong>, <strong>BASS</strong>, <strong>MID</strong>, <strong>TOP</strong>.</p>
+<ul>
+  <li><strong>Kills</strong>: cut a band in one gesture (the low end disappears, then comes back hard).</li>
+  <li><strong>Sends per band</strong> to the delay and the reverb: send only the highs into the echo, for example.</li>
+  <li><strong>Siren</strong>: pads 9 to 12 trigger it.</li>
+  <li><strong>External source</strong>: the console can also take the line input (LINE), USB, the mix alone (MIX), or nothing (OFF).</li>
+</ul>
+
+<h1 class="ch" id="ch15">15. Sampler and samples</h1>
+<p><kbd>SHIFT</kbd> + pad 15. The sampler records a sound, slices it and assigns it to a track.</p>
+<table>
+  <tr><th>Step</th><th>What you do</th></tr>
+  <tr><td>CAPTURE</td><td>Choose the source: line input, USB audio, the mix, or a single track.</td></tr>
+  <tr><td>REC</td><td>Arm, start and stop the recording. The meter helps you set the level.</td></tr>
+  <tr><td>EDIT</td><td>Set the start and the end, normalise, cut the silences.</td></tr>
+  <tr><td>KIT</td><td>In KIT mode, each take fills the next pad of a SAMPLER KIT.</td></tr>
+  <tr><td>NAME</td><td>Name the sample and assign it to the track.</td></tr>
+</table>
+<p>Useful for freezing a delay that is looping, a chord with its reverb, or a loop from another machine.</p>
+<p><kbd>SHIFT</kbd> + pad 8 opens the SD card browser: samples for the SAMPLER, instruments for the multisample player.</p>
+
+<h1 class="ch" id="ch16">16. Playing: arp, keyboard, kit, note repeat</h1>
+<h2>16.1 The arpeggiator</h2>
+<p><kbd>ARP</kbd> turns it on. <kbd>SHIFT</kbd> + pad 6 opens its settings.</p>
+<figure>
+  <img src="img/ecrans/arp.svg" alt="ARPEGGIATOR page">
+  <figcaption>Fig. 18 — ARPEGGIATOR: the preview shows the pattern that will be played.</figcaption>
+</figure>
+<table>
+  <tr><th>Setting</th><th>Role</th></tr>
+  <tr><td>MODE</td><td>UP, DOWN, UPDN (up then down), PLAYED (the order you played), RAND (random).</td></tr>
+  <tr><td>RATE</td><td>Speed, as a division of the tempo.</td></tr>
+  <tr><td>GATE</td><td>Length of the notes.</td></tr>
+  <tr><td>OFFSET</td><td>Starting offset inside the pattern.</td></tr>
+  <tr><td>LENGTH</td><td>Number of notes in the pattern.</td></tr>
+  <tr><td>TRANS</td><td>Transpose (for example +12 to go up an octave).</td></tr>
+  <tr><td>MIDI OUT</td><td>Also sends the arpeggio as MIDI.</td></tr>
+</table>
+<p>Each track has its own arpeggio. Hold pads or keys to arpeggiate.</p>
+<h2>16.2 Keyboard (KBD)</h2>
+<p><kbd>KBD</kbd>: the sixteen pads become a keyboard in the GLOBAL scale. A MIDI or USB keyboard plays the active track the same way.</p>
+<h2>16.3 KIT PLAY</h2>
+<p><kbd>SHIFT</kbd> + pad 13: each pad plays a track, like the pads of a drum machine. Ideal for recording a kit live.</p>
+<h2>16.4 Note repeat</h2>
+<p><kbd>NOTE RPT</kbd>: while you hold a pad, the note repeats (rolls, fills). GLOBAL › NOTE REPEAT chooses HOLD (while the pad is held) or toggle (one press turns it on, another turns it off).</p>
+
+<h1 class="ch" id="ch17">17. MIDI</h1>
+<h2>17.1 MIDI CFG</h2>
+<p><kbd>SHIFT</kbd> + pad 7. The monitor at the top shows the MIDI coming in.</p>
+<table>
+  <tr><th>Line</th><th>Role</th></tr>
+  <tr><td>CLOCK</td><td>MASTER: the machine sets the tempo. SLAVE: it follows the clock it receives.</td></tr>
+  <tr><td>REC CHANNEL</td><td>AUTO: the keyboard plays the active track. TRACK: each MIDI channel plays its track.</td></tr>
+  <tr><td>MIDI IN · MIDI OUT</td><td>The active ports: USB, DIN1, HOST.</td></tr>
+  <tr><td>HOST USB</td><td>State of the device on the host port (LINK OK or NO DEVICE).</td></tr>
+  <tr><td>ABLETON</td><td>Turns on the bridge to Live (chapter 21).</td></tr>
+  <tr><td>SYSEX THRU</td><td>Lets system-exclusive messages through.</td></tr>
+</table>
+<h2>17.2 MIDI LEARN</h2>
+<p><kbd>SHIFT</kbd> + pad 16, a short press: move a control on your controller, then touch the setting to link. A long press: the list of links, to review or delete them.</p>
+<h2>17.3 MIDI tracks</h2>
+<p>See MIDI OUT and MIDI CTRL in chapter 11.16.</p>
+
+<h1 class="ch" id="ch18">18. Metronome</h1>
+<p><kbd>METRO</kbd> turns it on. <kbd>SHIFT</kbd> + pad 12 opens its settings.</p>
+<table>
+  <tr><th>Setting</th><th>Choices</th></tr>
+  <tr><td>METRO</td><td>On / off.</td></tr>
+  <tr><td>METRO QUANT</td><td>1/4, 1/8, 1/16, 1/8T, 1/16T: how often the click sounds.</td></tr>
+  <tr><td>PRECOUNT</td><td>Count-in bar before recording.</td></tr>
+  <tr><td>METRO LEVEL</td><td>25, 50, 75 or 100%.</td></tr>
+  <tr><td>METRO OUTPUT</td><td>MASTER (in the mix) or AUD8 (for headphones or a drummer, out of the mix).</td></tr>
+</table>
+
+<h1 class="ch" id="ch19">19. Global settings (GLOBAL)</h1>
+<p><kbd>SHIFT</kbd> + pad 3.</p>
+<figure>
+  <img src="img/ecrans/global.svg" alt="GLOBAL page">
+  <figcaption>Fig. 19 — GLOBAL: fifteen lines in two columns.</figcaption>
+</figure>
+<table>
+  <tr><th>Line</th><th>Role</th></tr>
+  <tr><td>BPM</td><td>The tempo. Also the <kbd>TEMPO</kbd> button (tap it).</td></tr>
+  <tr><td>BRIGHTNESS</td><td>Brightness of the screen and the pads.</td></tr>
+  <tr><td>CLOCK</td><td>MASTER or SLAVE.</td></tr>
+  <tr><td>REC MODE</td><td>AUTO (recording follows the active track) or TRACK.</td></tr>
+  <tr><td>DELAY TIME</td><td>SYNC (the delay follows the tempo) or FREE (in milliseconds).</td></tr>
+  <tr><td>SCALE · SCALE KEY · SCALE TYPE</td><td>Scale on or off, its root, its type (CHROM = every note).</td></tr>
+  <tr><td>NOTE REPEAT</td><td>HOLD or toggle.</td></tr>
+  <tr><td>USB KEYBOARD</td><td>AZERTY or QWERTY, for typing names.</td></tr>
+  <tr><td>SEND 1 DEST · SEND 2 DEST</td><td>The effect on returns A and B (DELAY, REVERB, THRU1, THRU2). The same setting as on the RETURNS page.</td></tr>
+  <tr><td>PAT CHANGE</td><td>DIRECT or END PAT.</td></tr>
+  <tr><td>PAT LENGTH</td><td>Length of every track at once.</td></tr>
+  <tr><td>SWING</td><td>Global swing, from 50% (straight) to 75%.</td></tr>
+</table>
+
+<h1 class="ch" id="ch20">20. Saving and loading</h1>
+<p><kbd>SAVE</kbd> and <kbd>LOAD</kbd> open the same page: twelve slots, and a tab bar to choose <em>what</em> to save.</p>
+<table>
+  <tr><th>Tab</th><th>What is kept</th></tr>
+  <tr><td>PROJECT</td><td>Everything: tracks, patterns, song, mixer, effects, names, and the Euclidean settings of every track.</td></tr>
+  <tr><td>TRACK</td><td>One track: sound, settings, name.</td></tr>
+  <tr><td>KIT</td><td>The sixteen sounds and their levels, without the rhythms.</td></tr>
+  <tr><td>PRESET</td><td>From an engine page: only the sound settings, to recall a kick or a 303.</td></tr>
+</table>
+<p>Touch a slot to select it, a second time (or the green SAVE / LOAD tab) to act. <strong>CLOSE</strong> closes the page. The name is typed with the on-screen keyboard or a USB keyboard.</p>
+<div class="note">
+  <strong>Before a show</strong>
+  Save the project, and wait until a load has finished before you remove the SD card.
+</div>
+
+<h1 class="ch" id="ch21">21. Controlling Ableton Live</h1>
+<p>Install the “Nomalakon” Remote script in Live. On the computer, the machine must appear with sixteen MIDI ports. Then MIDI CFG › <strong>ABLETON</strong> = ON.</p>
+<h2>21.1 The Live set mirrors the project</h2>
+<ul>
+  <li>The machine creates one Live track per track (N01 to N16, MIDI or audio) and the returns NA and NB. It arranges and routes those tracks by itself, and leaves the rest of your set alone.</li>
+  <li>Live scenes match the patterns, and clips match the tracks.</li>
+  <li><kbd>PLAY</kbd> launches the scene of the current pattern. PLAY, STOP, REC, UNDO, REDO and TEMPO also control Live.</li>
+  <li>Each track’s MIDI channel stays in sync in both directions.</li>
+</ul>
+<h2>21.2 The Ableton pages</h2>
+<table>
+  <tr><th>Gesture</th><th>Page</th><th>Role</th></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 1</td><td>Live mixer</td><td>Volumes, pans, sends, outputs; LIVE RETURNS page for the returns.</td></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 2 or 11</td><td>DEVICE</td><td>The sixteen knobs set the track’s plugin, in banks of sixteen.</td></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 8</td><td>Live browser</td><td>Browse and load sounds from Live.</td></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 12</td><td>METRO</td><td>Live’s metronome. <kbd>SHIFT</kbd> + METRO keeps the machine’s own metronome.</td></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 13</td><td>KIT PLAY</td><td>The pads play the Drum Rack.</td></tr>
+  <tr><td>—</td><td>TRACK</td><td>Input, output and mixer of a Live track.</td></tr>
+</table>
+<figure>
+  <img src="img/ecrans/ableton_device.svg" alt="Ableton DEVICE page">
+  <figcaption>Fig. 20 — DEVICE: sixteen parameters of the Live plugin, with their real values.</figcaption>
+</figure>
+<p>Tabs: <strong>PREV DEV</strong> / <strong>NEXT DEV</strong> to change plugin, <strong>PREV BANK</strong> / <strong>NEXT BANK</strong> to change bank, <strong>BROWSER</strong>.</p>
+<p>Hold <kbd>SHIFT</kbd> + pad 16, then pad 1: resync the Live set. To go back to the machine alone: ABLETON = OFF.</p>
+<div class="warn">
+  <strong>USB setting</strong>
+  The machine must be built with the USB type “MIDIx16”. Otherwise Live’s commands all arrive on port 1 and the script stays silent.
+</div>
+
+<h1 class="ch" id="ch22">22. USB keyboard</h1>
+<p>Plug a computer keyboard into the USB <em>host</em> port. Layout: GLOBAL › USB KEYBOARD.</p>
+<table>
+  <tr><th>Key</th><th>Effect</th></tr>
+  <tr><td>Up / down arrows</td><td>Previous / next line.</td></tr>
+  <tr><td>Left / right arrows</td><td>Changes the value.</td></tr>
+  <tr><td>Enter</td><td>On the SEQ screen: opens TRACK. Elsewhere: confirms.</td></tr>
+  <tr><td>Escape</td><td>Same as <kbd>BACK</kbd>.</td></tr>
+  <tr><td>Tab</td><td>Next track.</td></tr>
+  <tr><td>R</td><td>Rename the track.</td></tr>
+  <tr><td>Letters</td><td>Type a name (project, track, pattern, sample).</td></tr>
+</table>
+
+<h1 class="ch" id="ch23">23. Shortcuts</h1>
+<table>
+  <tr><th>Gesture</th><th>Result</th></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 1 to 16</td><td>The menus printed under the pads.</td></tr>
+  <tr><td><kbd>SHIFT</kbd> + a knob press</td><td>Opens EUCLID on that track. Already on the page: turns its pattern on or off.</td></tr>
+  <tr><td>EUCLID, hold a pad for 0.5 s</td><td>Writes that hit alone into the pattern (<strong>EUC PAS</strong>).</td></tr>
+  <tr><td>EUCLID, double-tap the selected circle</td><td>Copies the whole sequence (<strong>EUC FIXE</strong>).</td></tr>
+  <tr><td>A knob press</td><td>Selects the track of the same number.</td></tr>
+  <tr><td>Pad held + knob</td><td>Locks a value on that step (p-lock).</td></tr>
+  <tr><td><kbd>COPY</kbd> / <kbd>PASTE</kbd> / <kbd>CLEAR</kbd> + pad</td><td>One hit.</td></tr>
+  <tr><td><kbd>COPY</kbd> / <kbd>PASTE</kbd> / <kbd>CLEAR</kbd> + knob</td><td>A whole track.</td></tr>
+  <tr><td><kbd>MUTE</kbd> + knob</td><td>Mutes / unmutes the track.</td></tr>
+  <tr><td><kbd>REC</kbd> + <kbd>PLAY</kbd></td><td>Record while playing.</td></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 16 held, then pad 1</td><td>Resyncs Live.</td></tr>
+  <tr><td><kbd>SHIFT</kbd> + pad 16 held, then pad 2</td><td>Level calibration.</td></tr>
+  <tr><td>Double-tap a list box</td><td>Opens the full list.</td></tr>
+  <tr><td><kbd>PANIC</kbd></td><td>Cuts every stuck note.</td></tr>
+</table>
+
+<h1 class="ch" id="ch24">24. Connections</h1>
+<table>
+  <tr><th>Jack</th><th>Role</th></tr>
+  <tr><td>AUD1 · AUD2</td><td>The stereo mix, the same one as USB audio.</td></tr>
+  <tr><td>AUD3 to AUD8</td><td>Separate outputs: a track, an effect return, a send to a pedal. AUD8 can carry the metronome. Pairs P1+2 to P7+8 are stereo outputs.</td></tr>
+  <tr><td>Line input</td><td>Stereo. For an AUDIO IN track, the DUB console or the sampler.</td></tr>
+  <tr><td>USB (computer)</td><td>Stereo audio in both directions, and sixteen MIDI ports. Audio coming in over USB goes to the sampler.</td></tr>
+  <tr><td>USB host</td><td>A computer keyboard or a MIDI controller.</td></tr>
+  <tr><td>MIDI DIN</td><td>Notes and clock to and from the rest of the studio.</td></tr>
+  <tr><td>SD card</td><td>Projects, samples, instruments for the multisample player.</td></tr>
+</table>
+
+<footer>
+  NOMALAKON — User manual, December 2026. If a name on the screen differs from a line of this text, the name on the screen is right.
+</footer>
+
+</div>
+</body>
+</html>
